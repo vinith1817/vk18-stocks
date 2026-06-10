@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VK18 Stocks</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#111827;
+            color:white;
+            text-align:center;
+            margin:0;
+            padding:20px;
+        }
+
+        h1{
+            color:#00ff99;
+        }
+
+        .card{
+            background:#1f2937;
+            padding:20px;
+            margin:20px auto;
+            max-width:500px;
+            border-radius:10px;
+        }
+
+        input{
+            width:70%;
+            padding:10px;
+            border:none;
+            border-radius:5px;
+        }
+
+        button{
+            padding:10px 20px;
+            background:#00ff99;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        #result{
+            margin-top:20px;
+            font-size:20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>📈 VK18 Stocks</h1>
+
+<div class="card">
+    <h2>Real Time Stock Tracker</h2>
+
+    <input type="text" id="symbol" placeholder="Enter Symbol (IBM)">
+    <button onclick="getStock()">Search</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+
+const API_KEY = "YOUR_API_KEY";
+
+async function getStock(){
+
+    const symbol = document.getElementById("symbol").value;
+
+    const url =
+    `https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=${symbol}&apikey=${API_KEY}`;
+
+    try{
+
+        const response = await fetch(url);
+        const data = await response.json();
+
+        const quote = data["Global Quote"];
+
+        document.getElementById("result").innerHTML =
+        `
+        <h3>${quote["01. symbol"]}</h3>
+        <p>Price: $${quote["05. price"]}</p>
+        <p>Change: ${quote["09. change"]}</p>
+        <p>Change %: ${quote["10. change percent"]}</p>
+        `;
+
+    }catch(error){
+        document.getElementById("result").innerHTML =
+        "Unable to fetch stock data";
+    }
+}
+
+</script>
+
+</body>
+</html>
